@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: aetherx-gateway
+    env: python
+    region: ohio # US East
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn api_gateway:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: NVIDIA_API_KEY
+        sync: false
