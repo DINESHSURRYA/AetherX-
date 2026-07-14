@@ -5,7 +5,7 @@ import uuid
 import logging
 import requests
 import fitz  # pymupdf
-import pytesseract
+
 import chromadb
 from urllib.parse import urlparse, parse_qs
 from PIL import Image
@@ -146,8 +146,7 @@ def extract_content(file_path: str) -> str:
                             )
                             extracted_text.append(resp.text)
                         except Exception as e:
-                            logger.warning(f"Gemini OCR failed for PDF page, falling back to Tesseract: {e}")
-                            extracted_text.append(pytesseract.image_to_string(img))
+                            logger.error(f"Both NVIDIA and Gemini OCR failed for PDF page: {e}")
             doc.close()
             
         elif ext in [".docx", ".doc"]:
@@ -179,8 +178,7 @@ def extract_content(file_path: str) -> str:
                     )
                     extracted_text.append(resp.text)
                 except Exception as e:
-                    logger.warning(f"Gemini OCR failed for Image, falling back to Tesseract: {e}")
-                    extracted_text.append(pytesseract.image_to_string(img))
+                    logger.error(f"Both NVIDIA and Gemini OCR failed for Image: {e}")
         else:
             with open(file_path, "r", encoding="utf-8") as f:
                 extracted_text.append(f.read())
