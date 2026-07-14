@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Document Classification - Project Plan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --accent-1: #38bdf8;
+            --accent-2: #818cf8;
+            --accent-3: #c084fc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(192, 132, 252, 0.15) 0%, transparent 50%);
+            padding: 3rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .main-icon {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 80px;
+            height: 80px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(192, 132, 252, 0.2));
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 30px rgba(192, 132, 252, 0.3);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--accent-1), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .workflow-section {
+            margin-bottom: 5rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .team-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-1), var(--accent-2));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .team-card:hover::before {
+            opacity: 1;
+        }
+
+        .team-card:nth-child(2)::before { background: linear-gradient(to right, var(--accent-2), var(--accent-3)); }
+        .team-card:nth-child(3)::before { background: linear-gradient(to right, var(--accent-3), #f472b6); }
+        .team-card:nth-child(4)::before { background: linear-gradient(to right, #f472b6, var(--accent-1)); }
+
+        .team-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .team-title-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .team-icon {
+            padding: 10px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .team-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent-1);
+        }
+
+        .members {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            font-weight: 400;
+            background: rgba(255,255,255,0.1);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .team-goal {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: #f1f5f9;
+        }
+
+        .task-list {
+            list-style: none;
+        }
+
+        .task-list li {
+            position: relative;
+            padding-left: 1.8rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            line-height: 1.5;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .task-list li i {
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--accent-2);
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Pipeline Flow */
+        .pipeline {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 3rem;
+        }
+
+        .step {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.2rem 1.5rem;
+            border-radius: 16px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 110px;
+        }
+
+        .step-icon {
+            color: var(--accent-1);
+        }
+
+        .step:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.05) translateY(-5px);
+            border-color: var(--accent-1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .arrow {
+            color: var(--accent-2);
+            font-weight: bold;
+            opacity: 0.6;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .pipeline { flex-direction: column; }
+            .arrow { transform: rotate(90deg); margin: 0.5rem 0; }
+            .step { width: 100%; max-width: 300px; flex-direction: row; justify-content: flex-start; }
+            .step-icon { margin-right: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="main-icon">
+                <i data-lucide="hospital" color="white" width="40" height="40"></i>
+            </div>
+            <h1>Intelligent Document Classification</h1>
+            <p class="subtitle">An AI-powered pipeline to automate healthcare document processing, routing, and information extraction.</p>
+        </header>
+
+        <section class="workflow-section">
+            <h2 class="section-title"><i data-lucide="users"></i> Team Division & Responsibilities</h2>
+            <div class="teams-grid">
+                
+                <!-- Team 1 -->
+                <div class="team-card">
+                    <div class="team-header">
+                        <div class="team-title-wrapper">
+                            <div class="team-icon"><i data-lucide="scan-text" color="var(--accent-1)"></i></div>
+                            <span class="team-name">Module 1: OCR</span>
+                        </div>
+                        <span class="members">Dharani & Nigesh</span>
+                    </div>
+                    <p class="team-goal">Convert healthcare documents into machine-readable text.</p>
+                    <ul class="task-list">
+                        <li><i data-lucide="check-circle-2"></i> Research OCR tools (Tesseract, Azure, Google AI, etc.)</li>
+                        <li><i data-lucide="check-circle-2"></i> Extract text, tables, and handwriting</li>
+                        <li><i data-lucide="check-circle-2"></i> Deliver accuracy & speed comparison</li>
+                    </ul>
+                </div>
+
+                <!-- Team 2 -->
+                <div class="team-card" style="animation-delay: 0.5s;">
+                    <div class="team-header">
+                        <div class="team-title-wrapper">
+                            <div class="team-icon"><i data-lucide="file-search" color="var(--accent-2)"></i></div>
+                            <span class="team-name" style="color: var(--accent-2)">Module 2: Classification</span>
+                        </div>
+                        <span class="members">Cowsican & Kruthick</span>
+                    </div>
+                    <p class="team-goal">Categorize documents and extract key medical details.</p>
+                    <ul class="task-list">
+                        <li><i data-lucide="check-circle-2"></i> Identify clinical domains & document types</li>
+                        <li><i data-lucide="check-circle-2"></i> Extract diagnoses, medications & ICD codes</li>
+                        <li><i data-lucide="check-circle-2"></i> Build NLP processing pipeline</li>
+                    </ul>
+                </div>
+
+                <!-- Team 3 -->
+                <div class="team-card" style="animation-delay: 0.6s;">
+                    <div class="team-header">
+                        <div class="team-title-wrapper">
+                            <div class="team-icon"><i data-lucide="database" color="var(--accent-3)"></i></div>
+                            <span class="team-name" style="color: var(--accent-3)">Module 3: Embeddings</span>
+                        </div>
+                        <span class="members">Dinesh & Nivas</span>
+                    </div>
+                    <p class="team-goal">Store extracted medical information for fast semantic retrieval.</p>
+                    <ul class="task-list">
+                        <li><i data-lucide="check-circle-2"></i> Evaluate vector DBs (FAISS, Chroma, Pinecone)</li>
+                        <li><i data-lucide="check-circle-2"></i> Research embedding models (OpenAI, BGE)</li>
+                        <li><i data-lucide="check-circle-2"></i> Develop chunking & metadata storage strategy</li>
+                    </ul>
+                </div>
+
+                <!-- Team 4 -->
+                <div class="team-card">
+                    <div class="team-header">
+                        <div class="team-title-wrapper">
+                            <div class="team-icon"><i data-lucide="network" color="#f472b6"></i></div>
+                            <span class="team-name" style="color: #f472b6">Module 4: Orchestration & RAG</span>
+                        </div>
+                        <span class="members">Gokul & Hari</span>
+                    </div>
+                    <p class="team-goal">Build the multi-agent orchestrator and RAG Q&A system.</p>
+                    <ul class="task-list">
+                        <li><i data-lucide="check-circle-2"></i> Implement Agent Orchestration (LangGraph/CrewAI)</li>
+                        <li><i data-lucide="check-circle-2"></i> Setup RAG pipeline with LLMs (Llama, GPT)</li>
+                        <li><i data-lucide="check-circle-2"></i> Coordinate document routing across AI agents</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="workflow-section">
+            <h2 class="section-title"><i data-lucide="network"></i> Agent Orchestration Architecture</h2>
+            <div class="pipeline">
+                <div class="step">
+                    <i data-lucide="upload-cloud" class="step-icon"></i>
+                    Upload<br><small style="font-weight: 300; opacity:0.7;">Document</small>
+                </div>
+                <div class="arrow"><i data-lucide="arrow-right"></i></div>
+                
+                <div class="step" style="border-color: #f472b6;">
+                    <i data-lucide="bot" class="step-icon" style="color: #f472b6"></i>
+                    Orchestrator Agent<br><small style="font-weight: 300; opacity:0.7;">Central Brain (Team 4)</small>
+                </div>
+                <div class="arrow"><i data-lucide="arrow-right-left"></i></div>
+
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="step" style="flex-direction: row; justify-content: flex-start;">
+                        <i data-lucide="scan" class="step-icon" style="margin-right:1rem;"></i>
+                        <div style="text-align: left;">OCR Agent<br><small style="font-weight: 300; opacity:0.7;">Team 1</small></div>
+                    </div>
+                    <div class="step" style="flex-direction: row; justify-content: flex-start;">
+                        <i data-lucide="brain-circuit" class="step-icon" style="margin-right:1rem;"></i>
+                        <div style="text-align: left;">Classifier Agent<br><small style="font-weight: 300; opacity:0.7;">Team 2</small></div>
+                    </div>
+                    <div class="step" style="flex-direction: row; justify-content: flex-start;">
+                        <i data-lucide="database-zap" class="step-icon" style="margin-right:1rem;"></i>
+                        <div style="text-align: left;">RAG & Vector DB<br><small style="font-weight: 300; opacity:0.7;">Team 3</small></div>
+                    </div>
+                </div>
+                
+                <div class="arrow"><i data-lucide="arrow-right"></i></div>
+                <div class="step" style="border-color: var(--accent-3);">
+                    <i data-lucide="send" class="step-icon" style="color: var(--accent-3)"></i>
+                    Routing & Q&A<br><small style="font-weight: 300; opacity:0.7;">Output</small>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

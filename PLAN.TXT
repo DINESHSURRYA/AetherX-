@@ -1,0 +1,64 @@
+Project Plan: Intelligent Document Classification for Healthcare
+Submitted to: Rahul Metre (Project Mentor)
+
+1. Project Overview & Use Case
+Hospitals and healthcare organizations receive thousands of documents every day, such as prescriptions, lab reports, discharge summaries, insurance claims, and medical certificates. Manually reviewing, categorizing, and routing these documents is time-consuming and prone to errors. 
+
+Our proposed system automatically processes uploaded healthcare documents using AI. It extracts text from scanned files using OCR, identifies the document type and clinical domain, and extracts important medical information (diagnoses, medications, ICD diagnosis codes). The system assigns a confidence score for reliable routing to appropriate departments. Finally, extracted information is stored in a vector database to enable intelligent search and natural language question answering using RAG (Retrieval-Augmented Generation).
+
+2. Project Workflow Pipeline
+Upload Document → OCR → Extract Text & Tables → Classify Document → Extract Medical Information → Store in Vector DB → RAG Q&A → Display Results & Routing
+
+3. Team Division & Responsibilities (Who Does What)
+We are a team of 8 members, divided into 4 pairs. Each pair will own one stage of the pipeline to ensure seamless integration.
+
+Team 1: Dharani & Nigesh
+Module: Document Ingestion + OCR
+Goal: Convert healthcare documents into machine-readable text.
+Tasks:
+- Research and compare OCR tools (e.g., Tesseract, EasyOCR, PaddleOCR, Azure Document Intelligence, Google Document AI).
+- Extract plain text, tables, and handwritten prescriptions (if possible) from various forms and layouts.
+- Compare accuracy and speed to recommend the best OCR solution.
+Deliverables: OCR tool comparison report, Final chosen OCR tool, OCR architecture design.
+
+Team 2: Cowsican & Kruthick
+Module: Document Classification & Information Extraction
+Goal: Understand and categorize documents, and extract key medical details.
+Tasks:
+- Identify and collect document categories (Prescription, Lab Report, Discharge Summary, Medical Certificate, Radiology Report, Insurance Claim, Billing, Referral Letter).
+- Identify clinical domains (Cardiology, Neurology, Oncology, Orthopedics, Pediatrics, etc.).
+- Implement NLP/ML to classify document types and extract diagnoses, medications, and ICD codes.
+Deliverables: List of document types, Classification hierarchy, Sample documents processing pipeline.
+
+Team 3: Dinesh & Nivas
+Module: Embeddings + Vector Database
+Goal: Store extracted medical information for fast semantic retrieval.
+Tasks:
+- Research embedding models (OpenAI, Sentence Transformers, BGE).
+- Research and evaluate vector databases (FAISS, ChromaDB, Pinecone, Milvus).
+- Develop chunking strategies and metadata storage for optimal retrieval.
+Deliverables: Chosen embedding model, Chosen vector DB, Storage architecture design.
+
+Team 4: Gokul & Hari
+Module: Orchestration & RAG
+Goal: Build the central multi-agent orchestrator and intelligent question answering system.
+Tasks:
+- Implement Agent Orchestration (using frameworks like LangGraph, CrewAI, or AutoGen) to manage the entire workflow.
+- Research RAG architectures and evaluate LLM options (Llama, Mistral, Gemma, GPT).
+- Coordinate document routing between the OCR Agent, Classification Agent, and Vector DB.
+Deliverables: Multi-Agent Architecture, RAG pipeline, Selected LLM, Orchestrator code.
+
+4. Agent Orchestration Architecture
+Healthcare Document
+        │
+        ▼
+[Orchestrator Agent (Team 4)] ──► Coordinates all specialized agents:
+        │
+        ├──► OCR Agent (Team 1) -> Extracts Text & Tables
+        │
+        ├──► Classifier Agent (Team 2) -> Identifies Doc Type, ICD Codes, Medicines
+        │
+        └──► RAG / DB Agent (Team 3) -> Stores & Retrieves Embeddings
+        │
+        ▼
+User Q&A + Final Document Routing

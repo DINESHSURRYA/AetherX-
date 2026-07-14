@@ -1,0 +1,9 @@
+Use Case: Intelligent Document Classification for Healthcare
+
+Hospitals and healthcare organizations receive thousands of documents every day, such as prescriptions, lab reports, discharge summaries, insurance claims, and medical certificates. Manually reviewing, categorizing, and routing these documents is time-consuming and prone to errors.
+
+The proposed system automatically processes uploaded healthcare documents using AI. It extracts text from scanned files, identifies the document type and clinical domain, extracts important medical information (such as diagnosis, medications, and ICD diagnosis codes), assigns a confidence score, and routes the document to the appropriate department. The processed information is also stored in a vector database to enable intelligent search and question answering using RAG (Retrieval-Augmented Generation).
+
+Description
+
+The Intelligent Document Classification system is an AI-powered solution that automates the analysis of healthcare documents. It uses OCR to extract text from scanned documents, NLP and machine learning to classify document types and identify clinical domains, and information extraction techniques to retrieve key medical details such as diagnoses, medications, and ICD codes. The extracted information is stored using vector embeddings for semantic search, while a RAG-based LLM allows users to ask questions about the documents in natural language. The system also generates a confidence score for each prediction to ensure reliable and accurate document routing within healthcare organizations.

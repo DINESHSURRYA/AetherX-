@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+.env
+chroma_db/
+dataset/
+downloads/
+uploads/
+*.zip
+*.crdownload
+node_modules/

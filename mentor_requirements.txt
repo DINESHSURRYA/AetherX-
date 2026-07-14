@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+requests
+httpx
+pymupdf
+pytesseract
+Pillow
+langchain-text-splitters
+chromadb
+google-genai
+python-dotenv
+ollama
+python-docx
+openpyxl
